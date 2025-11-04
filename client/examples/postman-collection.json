@@ -1,0 +1,167 @@
+{
+	"info": {
+		"name": "MCP Architecture API",
+		"description": "Postman collection for testing MCP Architecture API endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Resources",
+			"item": [
+				{
+					"name": "Get All Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/mcp/resources",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"mcp",
+								"resources"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Resource by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/mcp/resources/resource-1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"mcp",
+								"resources",
+								"resource-1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Register New Resource",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test Resource\",\n  \"type\": \"test\",\n  \"uri\": \"test://resource\",\n  \"description\": \"A test resource\",\n  \"properties\": {\n    \"key1\": \"value1\",\n    \"key2\": \"value2\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/mcp/resources",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"mcp",
+								"resources"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "MCP Requests",
+			"item": [
+				{
+					"name": "Process MCP Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"method\": \"process\",\n  \"parameters\": {\n    \"query\": \"What is the weather?\",\n    \"context\": \"User is asking about weather information\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/mcp/request",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"mcp",
+								"request"
+							]
+						}
+					}
+				},
+				{
+					"name": "Process MCP Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"query\",\n  \"content\": \"Hello, I need help with a task\",\n  \"source\": \"test-client\",\n  \"destination\": \"agentic-ai\",\n  \"metadata\": {\n    \"priority\": \"high\",\n    \"category\": \"general\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/mcp/message",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"mcp",
+								"message"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://localhost:5001",
+			"type": "string"
+		}
+	]
+}
+

@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "id": "4",
+  "method": "filesystem/get_file_info",
+  "params": {
+    "path": "test.txt"
+  }
+}
+

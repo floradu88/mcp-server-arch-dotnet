@@ -1,0 +1,10 @@
+{
+  "jsonrpc": "2.0",
+  "id": "3",
+  "method": "filesystem/write_file",
+  "params": {
+    "path": "test.txt",
+    "content": "Hello from MCP FileServer!\nThis is a test file."
+  }
+}
+
